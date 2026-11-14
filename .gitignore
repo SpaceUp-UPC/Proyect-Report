@@ -1,2 +1,4 @@
 # IDEs and editors
 .idea/
+config.bat
+node_modules
