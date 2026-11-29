@@ -1273,56 +1273,72 @@ Las pruebas del Sprint 3 verificaron tanto las nuevas historias de usuario como 
 | TC29 | US14 / AT10 | Solicitud y descarga de reporte `HOME_HISTORY` en formato PDF y CSV con `DATA_PROVIDER=http`. | *Report Management* consulta las mediciones reales almacenadas en *IoT Monitoring* y genera el archivo descargable. | Aprobado |
 
 <br>
+
 **TC22 — US04 / US05**
+
 <br>
 <img src="capitulo6/TC22.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
+
 **TC23 — US08 / US09**
+
 <br>
 <img src="capitulo6/TC23.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
+
 **TC24 — US13**
+
 <br>
 <img src="capitulo6/TC24.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
-*TC25 — US16 / US17**
+
+**TC25 — US16 / US17**
+
 <br>
 <img src="capitulo6/TC25.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
+
 **TC26 — US18 / US19**
+
 <br>
 <img src="capitulo6/TC26.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
+
 **TC27 — US23**
+
 <br>
 <img src="capitulo6/TC27.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
+
 **TC28 — US24**
+
 <br>
 <img src="capitulo6/TC28.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
+
 **TC29 — US14 / AT10**
+
 <br>
 <img src="capitulo6/TC29.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
@@ -1345,6 +1361,32 @@ Con la incorporación del API Gateway y la integración completa entre servicios
 |---|---|---|
 | **Edge Application (`sentrya-edge-service`)** | Contrato MQTT (`sentrya/{spaceId}/{deviceId}/readings` y tópicos de comando/configuración) | Documentación de payloads JSON para telemetría (`temperature`, `humidity`), eventos (`intrusion`, `escalation`, `device_error`) y órdenes a actuadores (`humidifier`, `valve`). |
 | **Microservicios Backend** | Especificaciones OpenAPI 3.0 (`/swagger-ui/index.html`, `/openapi.yaml`, `/api/docs`) | Contratos actualizados con los códigos de respuesta HTTP (`200`, `201`, `400`, `401`, `404`, `409`, `502`) y esquemas compartidos entre servicios. |
+<br>
+
+**SWAGGER EVIDENCE**
+
+<br>
+<img src="capitulo6/IAM.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/PAYMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/MONITORING.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/SPACEMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/REPORTMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+
 
 #### 6.2.3.8. Software Deployment Evidence for Sprint Review
 
@@ -1359,6 +1401,31 @@ Al cierre del Sprint 3, todos los componentes de software de Sentrya quedaron de
 | **IoT Monitoring & Notifications** | Render + MySQL 8.4 (Aiven) + Broker MQTT | `https://setrya-iotmonitoring-service.onrender.com/openapi.yaml` | Desplegado y conectado al Edge |
 | **Report Management Service** | Render + PostgreSQL 16 (Aiven) | `https://setrya-reportmanagement-service.onrender.com/api/docs` | Desplegado con proveedor HTTP activo |
 | **Payment Management Service** | Render + Base de datos gestionada | `https://sentrya-payment-microservice.onrender.com` | Desplegado y operativo |
+
+<br>
+
+**SWAGGER EVIDENCE**
+
+<br>
+<img src="capitulo6/IAM.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/PAYMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/MONITORING.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/SPACEMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+<br>
+<img src="capitulo6/REPORTMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
 
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
