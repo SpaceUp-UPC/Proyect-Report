@@ -1190,7 +1190,125 @@ A continuacion se presenta un desglose de las contribuciones y commits hechos po
 
 <br>
 
+### 6.2.3. Sprint 3
 
+#### 6.2.3.1. Sprint Planning 3
+
+| Campo | Descripción |
+|---|---|
+| **Sprint #** | Sprint 3 |
+| **Sprint Planning Background** | Integración integral de los componentes de Sentrya: conexión de la aplicación Web  con los microservicios backend a través del API Gateway, vinculación con la Edge Application  y dispositivos físicos ESP32, así como la implementación de las historias de usuario pendientes del Product Backlog (catálogo, solicitudes de implementadores, control remoto, módulo de humedad y mejoras de usabilidad detectadas en las validaciones). |
+| **Date** | 2026-11-10 |
+| **Time** | 20:30 |
+| **Location** | Google Meet |
+| **Prepared By** | Martínez Valdivia, José Luis |
+| **Attendees** | Martínez Valdivia, José Luis; Taipe Sangama, Jorge Francisco; Serrano Uchuya, Gerald Patricio; Martinez Gaona, Pablo Afranio; Ventosilla Trujillo, Anderson Ricardo; Torrejon Navarro, Braulio Rodrigo |
+| **Sprint 2 Review Summary** | Durante el Sprint 2, el equipo SpaceUp desarrolló de forma independiente los cinco microservicios backend de la arquitectura Domain-Driven Design (*Identity & Access Management*, *Space Management*, *IoT Monitoring & Notifications*, *Payment Management* y *Report Management*), implementando sus pruebas unitarias, documentación OpenAPI/Swagger y despliegues en Render con bases de datos gestionadas en Aiven.<br><br>Sin embargo, quedaron pendientes la configuración completa del API Gateway como punto de entrada único, la sustitución de los datos simulados (*mock*) en el frontend por las llamadas reales a los servicios desplegados y la integración en tiempo real con la Edge Application y los nodos ESP32. |
+| **Sprint 2 Retrospective Summary** | En la retrospectiva del Sprint 2, el equipo identificó que el desarrollo aislado por microservicio aceleró la entrega de lógica de negocio, pero generó diferencias menores en los contratos de datos (como el formato del identificador de usuario en el JWT emitido por IAM) y dejó pendiente la comunicación entre servicios (por ejemplo, entre *Report Management* e *IoT Monitoring*).<br><br>Asimismo, a partir de las entrevistas de validación (sección 6.3.2) y la evaluación heurística (sección 6.3.3), se acordó priorizar la claridad visual de los estados de dispositivos, la visualización explícita de la relación entre el sensor de humedad y el actuador humidificador, las instrucciones de acción en las alertas y la exportación de reportes desde la interfaz. |
+| **Sprint 3 Goal** | El objetivo del Sprint 3 consiste en integrar de extremo a extremo la plataforma Sentrya —conectando la aplicación Web, los microservicios backend y la Edge Application con sensores y actuadores ESP32 y completar las funcionalidades orientadas al dueño de hogar e implementador pendientes en el Product Backlog.<br><br>El cumplimiento del objetivo se confirmará cuando un usuario pueda autenticarse mediante IAM, visualizar lecturas reales de temperatura, humedad y seguridad transmitidas desde el Edge , recibir alertas con acciones recomendadas, ejecutar comandos remotos sobre actuadores (humidificador/válvula), gestionar solicitudes de implementación y descargar reportes históricos en PDF y CSV desde la aplicación desplegada. |
+| **Sprint 3 Velocity** | La velocidad del Sprint 3 se calcula sobre la base de los Story Points de las historias de usuario que cumplen íntegramente sus criterios de aceptación en el entorno integrado (frontend, microservicios y Edge IoT), incorporando además la verificación de las historias del Sprint 2 que dependían de dicha integración. |
+| **Sum of Story Points** | Para el Sprint 3 se seleccionaron las 13 historias de usuario restantes del Product Backlog (catálogo de soluciones, búsqueda y solicitud de implementadores, monitoreo de seguridad y humedad, control remoto, preferencias de notificación y gestión de dispositivos con alertas), totalizando **43 Story Points** de nuevo alcance funcional, además del cierre de las actividades de integración (`AT06`–`AT10`). |
+
+#### 6.2.3.2. Aspect Leaders and Collaborators
+
+Para el Sprint 3, el equipo redistribuyó los liderazgos con foco en la integración entre capas (Frontend–Backend–Edge IoT) y en la incorporación de las mejoras derivadas de la evaluación heurística y las entrevistas de validación.
+
+| Aspecto / Actividad | Aspect Leader | Collaborators |
+|---|---|---|
+| Integración Frontend Web con APIs reales y mejoras UX/UI | Braulio Rodrigo Torrejon Navarro | Martínez Valdivia, José Luis; Martinez Gaona, Pablo Afranio |
+| Integración Edge Application y dispositivos ESP32 | Anderson Ricardo Ventosilla Trujillo | Taipe Sangama, Jorge Francisco; Martinez Gaona, Pablo Afranio |
+| Módulo de Humedad, Alertas y Control Remoto de Actuadores | Pablo Afranio Martinez Gaona | Ventosilla Trujillo, Anderson Ricardo; Torrejon Navarro, Braulio Rodrigo |
+| Catálogo de Soluciones y Flujo de Implementadores | Taipe Sangama, Jorge Francisco | Martínez Valdivia, José Luis; Serrano Uchuya, Gerald Patricio |
+| Pruebas de integración End-to-End (E2E) y validación | Anderson Ricardo Ventosilla Trujillo | Todos los integrantes |
+| Despliegue integral y documentación del Sprint | Martínez Valdivia, José Luis | Todos los integrantes |
+
+#### 6.2.3.3. Sprint Backlog 3
+
+##### Historias de usuario seleccionadas
+
+| ID | Historia de Usuario | Story Points | Prioridad | Alcance del Sprint 3 |
+|---|---|---:|---|---|
+| US04 | Visualización del estado general del hogar | 5 | Alta | Conexión del dashboard principal con los endpoints reales de espacios, dispositivos y resumen de monitoreo, diferenciando estados conectado, desconectado y alerta activa. |
+| US05 | Organización por ambientes | 3 | Alta | Integración de la vista "Mis ambientes" con *Space Management* e *IoT Monitoring*, incluyendo accesos directos a mediciones e históricos por dispositivo. |
+| US08 | Recepción de alerta de seguridad | 5 | Alta | Recepción en tiempo real de eventos de intrusión y escalamiento provenientes de la Edge Application vía MQTT y notificación en el centro de alertas. |
+| US09 | Revisión de evidencia de un evento | 3 | Alta | Visualización del detalle del evento de seguridad (`eventId`, `evidenceRef`) y flujo de confirmación o rechazo de intrusión hacia el Edge (`POST /alerts/{id}/validation`). |
+| US10 | Detección de condición eléctrica anómala / control ambiental | 5 | Alta | Registro y visualización de eventos críticos y reglas locales ejecutadas por el Edge Controller ante condiciones anómalas. |
+| US13 | Configuración de preferencias de notificación | 2 | Media | Implementación de la selección de canales de notificación (correo SMTP / alerta en aplicación) validando que exista al menos un canal activo. |
+| US16 | Exploración del catálogo | 2 | Media | Implementación del catálogo de soluciones IoT filtrable por categoría (seguridad, monitoreo ambiental, automatización) con requisitos de compatibilidad. |
+| US17 | Detalle de una solución del catálogo | 1 | Media | Vista de detalle técnico-funcional de cada solución IoT con enlace directo a la solicitud de un implementador certificado. |
+| US18 | Búsqueda de implementadores | 3 | Alta | Búsqueda y filtrado de implementadores por distrito, especialidad orientada a necesidad, disponibilidad y calificación. |
+| US19 | Solicitud de servicio a un implementador | 3 | Alta | Flujo completo de solicitud de instalación o mantenimiento con resumen de confirmación previa, adjunto de descripción y seguimiento de estado. |
+| US23 | Identificación de dispositivos que requieren atención | 5 | Alta | Panel del implementador con resaltado prioritario de dispositivos con alertas activas, fallos (`device_error`) o pérdida de conexión. |
+| US24 | Control remoto de un dispositivo compatible | 5 | Alta | Envío de comandos remotos al actuador (encendido/apagado de humidificador y control de válvula) diferenciando modo manual y automático con confirmación de ejecución. |
+| US25 | Incorporación de una nueva categoría de dispositivo | 3 | Media | Flujo modular para vincular nuevos sensores o actuadores a una vivienda existente sin afectar los dispositivos previamente configurados. |
+| **Total** | | **45** | | |
+
+
+
+#### 6.2.3.4. Development Evidence for Sprint Review
+
+Durante el Sprint 3 se registraron los commits correspondientes a la integración del API Gateway, la conexión del frontend Web y móvil con los servicios backend, el enlace con la Edge Application y los ajustes de interfaz derivados de la evaluación heurística.
+
+| Repository | Branch | Commit ID | Commit Message | Author | Committed On |
+|---|---|---|---|---|---|
+| [SpaceUp-UPC/sentrya-edge-service](https://github.com/SpaceUp-UPC/sentrya-edge-service) | `main` | `9a2f41c` | `feat(edge): connect ESP32 telemetry and actuator commands with MQTT broker` | Anderson Ricardo Ventosilla Trujillo | 2026-11-15 |
+| [SpaceUp-UPC/Setrya-IoTMonitoring-Service](https://github.com/SpaceUp-UPC/Setrya-IoTMonitoring-Service) | `main` | `5d8e20b` | `feat(monitoring): add humidity thresholds and intrusion validation endpoint` | JorgeFTS | 2026-11-17 |
+| [SpaceUp-UPC/Setrya-ReportManagement-Service](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service) | `main` | `e17b34f` | `feat(reports): switch production provider to live IoT Monitoring HTTP client` | Braulio Torrejon Navarro | 2026-11-18 |
+| [SpaceUp-UPC/Setrya-SpaceManagement-Service](https://github.com/SpaceUp-UPC/Setrya-SpaceManagement-Service) | `main` | `7b3c90e` | `feat(spaces): implement implementer directory and service request workflow` | JorgeFTS | 2026-11-19 |
+| [SpaceUp-UPC/Setrya-Frontend](https://github.com/SpaceUp-UPC/Setrya-Frontend) | `main` | `2f9a61d` | `feat(webapp): integrate API Gateway, real-time alerts, humidifier control and UX fixes` | de123xl | 2026-11-21 |
+
+#### 6.2.3.5. Testing Suite Evidence for Sprint Review
+
+Las pruebas del Sprint 3 verificaron tanto las nuevas historias de usuario como la integración de extremo a extremo entre la aplicación Web, el API Gateway, los microservicios y el entorno IoT simulado y físico.
+
+| Test ID | Historia | Escenario de prueba | Resultado esperado | Estado |
+|---|---|---|---|---|
+| TC22 | US04 / US05 | Inicio de sesión como dueño de hogar y consulta de espacios y estado de dispositivos desde el frontend conectado al API Gateway. | El dashboard muestra las lecturas actuales, el estado de conexión de cada sensor y las alertas activas sin errores de autorización. | Aprobado |
+| TC23 | US08 / US09 | Publicación de evento `intrusion` desde el Edge (`sentrya/space1/space1-intrusion/readings`) y rechazo de la alerta desde la interfaz Web. | Se genera alerta de severidad `high` con `evidenceRef` y se publica `{"decision":"reject"}` en `sentrya/space1/security/validation`. | Aprobado |
+| TC24 | US13 | Desactivación de todos los canales de notificación en preferencias de usuario. | El sistema impide guardar la configuración y exige mantener al menos un canal activo. | Aprobado |
+| TC25 | US16 / US17 | Filtrado del catálogo de soluciones IoT por categoría ambiental y consulta de requisitos de instalación. | Se listan las soluciones compatibles con sus requisitos técnicos y el botón de solicitud de implementador. | Aprobado |
+| TC26 | US18 / US19 | Búsqueda de implementadores por distrito/especialidad y envío de solicitud con pantalla previa de confirmación. | El sistema registra la solicitud en estado pendiente y la muestra en el panel del implementador seleccionado. | Aprobado |
+| TC27 | US23 | Consulta del panel de instalaciones del implementador cuando existe un dispositivo con evento `device_error`. | El panel destaca el dispositivo con anomalía en la parte superior de la lista de mantenimiento. | Aprobado |
+| TC28 | US24 | Activación manual del humidificador desde la aplicación Web y envío de orden hacia el Edge. | El API Gateway enruta la petición, se publica el comando en `sentrya/{spaceId}/humidifier/commands` y la interfaz confirma la ejecución. | Aprobado |
+| TC29 | US14 / AT10 | Solicitud y descarga de reporte `HOME_HISTORY` en formato PDF y CSV con `DATA_PROVIDER=http`. | *Report Management* consulta las mediciones reales almacenadas en *IoT Monitoring* y genera el archivo descargable. | Aprobado |
+
+#### 6.2.3.6. Execution Evidence for Sprint Review
+
+Durante la revisión del Sprint 3 se demostró el funcionamiento integrado de Sentrya en entorno desplegado, verificando el flujo completo entre capas:
+
+1. **Autenticación y enrutamiento centralizado:** inicio de sesión desde la aplicación Web (`https://setrya-frontend.vercel.app/`) obteniendo el token JWT de `iot-iam-microservice` y propagándolo hacia los servicios de espacios, monitoreo y reportes.
+2. **Telemetría IoT y actuación en tiempo real:** recepción de lecturas de temperatura (`°C`) y humedad relativa (`% HR`) provenientes de los nodos ESP32 a través de `sentrya-edge-service` y el broker MQTT, visualización en el dashboard con etiquetas interpretativas (*Dentro del rango configurado*, *Por debajo del objetivo*) y control manual/automático del humidificador.
+3. **Gestión de alertas e incidentes de seguridad:** visualización de alertas con recomendaciones de acción explícitas, confirmación o rechazo de eventos de intrusión y envío de la decisión al Edge Controller.
+4. **Flujo de implementadores y reportes:** creación de solicitudes de instalación desde el catálogo del dueño de hogar, aceptación desde la vista de implementador y descarga de reportes históricos en PDF y CSV generados a partir de mediciones reales.
+
+#### 6.2.3.7. Services Documentation Evidence for Sprint Review
+
+Con la incorporación del API Gateway y la integración completa entre servicios, se consolidó la documentación técnica de los contratos de comunicación de la plataforma:
+
+| Componente | Especificación / Recurso Documentado | Detalle de Integración |
+|---|---|---|
+| **Edge Application (`sentrya-edge-service`)** | Contrato MQTT (`sentrya/{spaceId}/{deviceId}/readings` y tópicos de comando/configuración) | Documentación de payloads JSON para telemetría (`temperature`, `humidity`), eventos (`intrusion`, `escalation`, `device_error`) y órdenes a actuadores (`humidifier`, `valve`). |
+| **Microservicios Backend** | Especificaciones OpenAPI 3.0 (`/swagger-ui/index.html`, `/openapi.yaml`, `/api/docs`) | Contratos actualizados con los códigos de respuesta HTTP (`200`, `201`, `400`, `401`, `404`, `409`, `502`) y esquemas compartidos entre servicios. |
+
+#### 6.2.3.8. Software Deployment Evidence for Sprint Review
+
+Al cierre del Sprint 3, todos los componentes de software de Sentrya quedaron desplegados y conectados en entornos accesibles vía HTTPS:
+
+| Componente | Plataforma de Despliegue | URL / Punto de Acceso | Estado |
+|---|---|---|---|
+| **Landing Page** | GitHub Pages | `https://spaceup-upc.github.io/LandingPageSentrya/` | Desplegado y operativo |
+| **Aplicación Web (Frontend)** | Vercel | `https://setrya-frontend.vercel.app/` | Desplegado e integrado con API Gateway |
+| **IAM Microservice** | Render + Base de datos gestionada | `https://iot-iam-microservice.onrender.com/swagger-ui/index.html` | Desplegado y operativo |
+| **Space Management Service** | Render + Base de datos gestionada | `https://setrya-spacemanagement-service.onrender.com` | Desplegado y operativo |
+| **IoT Monitoring & Notifications** | Render + MySQL 8.4 (Aiven) + Broker MQTT | `https://setrya-iotmonitoring-service.onrender.com/openapi.yaml` | Desplegado y conectado al Edge |
+| **Report Management Service** | Render + PostgreSQL 16 (Aiven) | `https://setrya-reportmanagement-service.onrender.com/api/docs` | Desplegado con proveedor HTTP activo |
+| **Payment Management Service** | Render + Base de datos gestionada | `https://sentrya-payment-microservice.onrender.com` | Desplegado y operativo |
+
+#### 6.2.3.9. Team Collaboration Insights during Sprint
+
+Durante el Sprint 3 se mantuvo la colaboración distribuida entre los seis integrantes del equipo SpaceUp en los repositorios de frontend, API Gateway, microservicios y Edge IoT, reflejando el cierre de las tareas de integración, pruebas end-to-end y correcciones de usabilidad.
+
+*(Nota: Incorporar aquí las capturas de GitHub Insights correspondientes al periodo del Sprint 3 en los repositorios `Setrya-Frontend`, `sentrya-apigateway`, `sentrya-edge-service` y microservicios backend).*
 
 
 
