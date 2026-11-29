@@ -43,14 +43,9 @@
 
 SpaceUp desarrolló Sentrya como parte del curso Desarrollo de Soluciones IoT de la Universidad Peruana de Ciencias Aplicadas. Sus seis integrantes trabajaron en la investigación con usuarios, el diseño de la plataforma y la integración de la aplicación web con los microservicios, el Edge y los dispositivos IoT.
 
-| Integrante | Contribución destacada |
-| --- | --- |
-| José Luis Martínez Valdivia | Participó en el diseño de los bounded contexts y coordinó actividades de pruebas, validación de servicios y documentación de los sprints. |
-| Jorge Francisco Taipe Sangama | Trabajó en los diagramas de arquitectura, la landing page y Space Management. En el Sprint 3 lideró el flujo de implementadores y el catálogo de soluciones. |
-| Gerald Patricio Serrano Uchuya | Trabajó en el diseño estratégico con EventStorming y los diagramas de arquitectura. Lideró Identity & Access Management y la documentación de las APIs en el Sprint 2. |
-| Pablo Afranio Martinez Gaona | Desarrolló el capítulo de introducción, lideró Payment Management durante el Sprint 2 y participó en la integración del frontend con las APIs y de los dispositivos con el Edge Service. |
-| Anderson Ricardo Ventosilla Trujillo | Elaboró historias de usuario, Impact Mapping y Product Backlog. Coordinó actividades de integración entre ESP32 y Edge y de validación de punta a punta. |
-| Braulio Rodrigo Torrejon Navarro | Participó en el needfinding y lideró actividades de Report Management, además de la integración del frontend con las APIs y las mejoras de interfaz en el Sprint 3. |
+![About the product](assets/About_the_team.png)
+
+[About_the_Product_Setrya.mp4](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202120011_upc_edu_pe/IQDfQjSA1McYQ6F0xyTSTNl_ARzcsVHHQBGnpYDQA9QWShs?e=9z8H7h&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ### Bibliografía
 
@@ -76,16 +71,16 @@ SpaceUp desarrolló Sentrya como parte del curso Desarrollo de Soluciones IoT de
 
 #### Anexo A: Enlaces de Repositorios
 
-| Componente | Repositorio |
-| --- | --- |
-| Informe del proyecto | [Proyect-Report](https://github.com/SpaceUp-UPC/Proyect-Report) |
-| Frontend web | [Setrya-Frontend](https://github.com/SpaceUp-UPC/Setrya-Frontend) |
-| Identity & Access Management (IAM) | [sentrya-iam-microservice](https://github.com/SpaceUp-UPC/sentrya-iam-microservice) |
-| Space Management | [Setrya-SpaceManagement-Service](https://github.com/SpaceUp-UPC/Setrya-SpaceManagement-Service) |
-| IoT Monitoring & Notifications | [Setrya-IoTMonitoring-Service](https://github.com/SpaceUp-UPC/Setrya-IoTMonitoring-Service) |
-| Payment Management | [sentrya-payment-microservice](https://github.com/SpaceUp-UPC/sentrya-payment-microservice) |
-| Report Management | [Setrya-ReportManagement-Service](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service) |
-| Edge Service | [sentrya-edge-service](https://github.com/SpaceUp-UPC/sentrya-edge-service) |
+| Componente | Repositorio | Despliegue |
+| --- | --- | ---|
+| Informe del proyecto | [Proyect-Report](https://github.com/SpaceUp-UPC/Proyect-Report) | --- |
+| Frontend web | [Setrya-Frontend](https://github.com/SpaceUp-UPC/Setrya-Frontend) | [Setrya-Frontend](https://setrya-frontend.vercel.app/) |
+| Identity & Access Management (IAM) | [sentrya-iam-microservice](https://github.com/SpaceUp-UPC/sentrya-iam-microservice) | [sentrya-iam-microservice](https://iot-iam-microservice.onrender.com/) |
+| Space Management | [Setrya-SpaceManagement-Service](https://github.com/SpaceUp-UPC/Setrya-SpaceManagement-Service) | [Setrya-SpaceManagement-Service](https://setrya-spacemanagement-service.onrender.com/) |
+| IoT Monitoring & Notifications | [Setrya-IoTMonitoring-Service](https://github.com/SpaceUp-UPC/Setrya-IoTMonitoring-Service) | [Setrya-IoTMonitoring-Service](https://setrya-iotmonitoring-service.onrender.com/) |
+| Payment Management | [sentrya-payment-microservice](https://github.com/SpaceUp-UPC/sentrya-payment-microservice) | [sentrya-payment-microservice](https://sentrya-payment-microservice.onrender.com/) |
+| Report Management | [Setrya-ReportManagement-Service](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service) | [Setrya-ReportManagement-Service](https://setrya-reportmanagement-service.onrender.com/) |
+| Edge Service | [sentrya-edge-service](https://github.com/SpaceUp-UPC/sentrya-edge-service) | Local |
 
 #### Anexo B: Videos de Exposiciones y Validación
 
