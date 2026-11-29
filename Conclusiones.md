@@ -2,31 +2,55 @@
 
 ### Conclusiones
 
-1. El análisis de la problemática, desarrollado mediante la técnica de las 5W y 2H y respaldado por indicadores del INEI y recomendaciones de Osinergmin, confirmó que existe una necesidad real de centralizar la implementación, el monitoreo y la administración de soluciones IoT en viviendas peruanas, tanto para los dueños de hogar como para los implementadores especializados.
 
-2. El proceso de Lean UX permitió validar que la propuesta de valor de Sentrya se sostiene sobre tres núcleos de protección —detección acústica y visual, monitoreo térmico y protección eléctrica inteligente— y que estos pueden ampliarse de forma modular sin reemplazar las soluciones ya instaladas, lo cual responde directamente a las hipótesis y suposiciones planteadas en el Capítulo I.
+1. El desarrollo de **Sentrya** permitió plantear una solución tecnológica orientada a centralizar la implementación, monitoreo y administración de dispositivos IoT dentro de hogares inteligentes. La propuesta busca reducir la fragmentación existente entre diferentes dispositivos y sistemas, proporcionando al dueño de hogar un único entorno desde el cual consultar el estado de su vivienda, recibir alertas, visualizar mediciones y gestionar los dispositivos instalados.
 
-3. Las entrevistas, el needfinding y el análisis competitivo del Capítulo II evidenciaron que, a diferencia de alternativas como Samsung SmartThings, Home Assistant o Google Home, la principal oportunidad de diferenciación de Sentrya no está en el control de dispositivos aislados, sino en integrar en una misma plataforma el monitoreo, las alertas, los históricos y la comunicación entre dueños de hogar e implementadores.
+2. La identificación de dos segmentos principales, **dueños de hogar e implementadores de soluciones Smart Home**, permitió definir funcionalidades diferenciadas de acuerdo con las necesidades de cada tipo de usuario. Mientras el propietario requiere principalmente monitoreo, seguridad, alertas y facilidad de uso, el implementador necesita herramientas para administrar clientes, instalaciones y dispositivos asociados a cada vivienda.
 
-4. La especificación de requisitos del Capítulo III, compuesta por 12 épicas y 25 historias de usuario derivadas del Impact Mapping, tradujo de manera consistente los objetivos de negocio de ambos segmentos objetivo en funcionalidades concretas y priorizables dentro del Product Backlog.
+3. El proceso de **Requirements Elicitation & Analysis** permitió transformar las necesidades identificadas durante la investigación en funcionalidades concretas del producto. La definición de épicas, historias de usuario y criterios de aceptación facilitó establecer el alcance funcional de Sentrya y mantener trazabilidad entre las necesidades de los usuarios y las características propuestas para la plataforma.
 
-5. El diseño estratégico y táctico del Capítulo IV, mediante Domain-Driven Design, permitió delimitar cinco bounded contexts (Identity & Access Management, Space Management, Payment Management, IoT Monitoring and Notifications, y Report Management) con responsabilidades claras, lo que reduce el acoplamiento entre módulos y facilita la evolución independiente de cada uno conforme el ecosistema de dispositivos se amplíe.
+4. El análisis de soluciones como **Samsung SmartThings, Home Assistant y Google Home** permitió identificar oportunidades de diferenciación para Sentrya. Aunque estas plataformas cuentan con ecosistemas consolidados de automatización, Sentrya plantea complementar la gestión tecnológica del hogar mediante la integración entre propietarios e implementadores especializados, incorporando también seguimiento de instalaciones, mantenimiento y expansión progresiva de las soluciones IoT.
 
-6. En conjunto, los cuatro capítulos muestran una trazabilidad coherente entre la problemática identificada, las hipótesis de negocio, los requisitos funcionales y la arquitectura de software propuesta, lo que sustenta la viabilidad de Sentrya como solución para la gestión integral de hogares inteligentes.
+5. La aplicación de **Domain-Driven Design** permitió organizar el sistema alrededor de responsabilidades claramente diferenciadas. La separación en bounded contexts como *Identity & Access Management*, *Space Management*, *IoT Monitoring & Notifications*, *Payment Management* y *Reports & Advanced Features* contribuye a reducir el acoplamiento entre componentes y proporciona una base adecuada para la evolución independiente de las diferentes áreas del sistema.
+
+6. La arquitectura propuesta permite combinar procesamiento en la nube con procesamiento local dentro de la vivienda. La utilización de dispositivos IoT, un **Edge Controller**, comunicación mediante **MQTT**, servicios backend y aplicaciones Web/Mobile permite que Sentrya pueda procesar información generada por sensores y responder ante determinados eventos. La capacidad de procesar situaciones críticas localmente también contribuye a disminuir la dependencia de la conectividad con los servicios cloud.
+
+7. La definición de lineamientos de **UI/UX** permitió establecer una experiencia visual consistente entre las distintas funcionalidades de Sentrya. La organización de información por roles, la utilización de indicadores visuales para representar estados y alertas, y la presentación de mediciones mediante dashboards permiten facilitar la interpretación del estado del hogar para usuarios que no necesariamente cuentan con conocimientos técnicos especializados.
+
+8. La implementación inicial permitió trasladar parte de los requerimientos y diseños realizados a una solución funcional. El uso de **Angular, TypeScript, Angular Material, Git, GitHub y GitHub Pages**, entre otras herramientas, permitió establecer un entorno de desarrollo colaborativo, organizar el código fuente y automatizar parte del proceso de construcción y despliegue del producto.
+
+9. La utilización de prácticas de **gestión de configuración y control de versiones** permitió mantener los componentes principales del proyecto organizados en diferentes repositorios y ramas de desarrollo. Esta estrategia facilita la colaboración entre los integrantes del equipo, mantiene la trazabilidad de los cambios y permite separar el desarrollo de nuevas funcionalidades de las versiones consideradas estables.
+
+10. Finalmente, Sentrya establece una base tecnológica que puede evolucionar progresivamente mediante la incorporación de nuevos sensores, actuadores, soluciones de automatización e integraciones. El enfoque modular definido durante el diseño permite que la propuesta no se limite a los módulos iniciales de seguridad, monitoreo térmico y protección eléctrica, sino que pueda extenderse según las necesidades futuras de los usuarios y la evolución del ecosistema IoT.
 
 ### Recomendaciones
 
-1. Validar con dueños de hogar reales las hipótesis planteadas en el Lean UX Canvas —en especial las asociadas al dashboard centralizado y al centro de alertas— antes de escalar el desarrollo de nuevos módulos IoT.
 
-2. Priorizar en los primeros sprints las épicas de Registro y Autenticación (EP01), Dashboard Centralizado (EP02) y Centro de Alertas (EP06), dado que constituyen la base sobre la cual dependen funcionalmente el resto de módulos del backlog.
+1. Ejecutar y documentar una prueba de punta a punta con las cuentas de propietario e implementador. La prueba debe cubrir la creación del espacio, la aceptación de la solicitud de instalación, el alta del dispositivo, la llegada de una lectura y la consulta de la alerta o del historial.
 
-3. Establecer métricas de adopción y retención (por ejemplo, frecuencia de consulta del dashboard y tiempo de respuesta ante alertas) que permitan contrastar en producción los Business Outcomes definidos en el Impact Mapping del Capítulo III.
+2. Versionar las migraciones y aplicarlas en el entorno de despliegue antes de validar cada servicio. Comprobar la creación y consulta de espacios con una base nueva y registrar el error interno de las consultas fallidas, manteniendo los datos sensibles fuera de los registros.
 
-4. Mantener la separación de bounded contexts definida en el Capítulo IV al momento de implementar nuevas soluciones IoT, evitando dependencias directas entre los módulos de dominio y favoreciendo la comunicación a través de los contratos ya definidos en el Context Mapping.
+3. Comprobar que cada propietario e implementador solo pueda acceder a sus espacios, instalaciones, reportes y facturas. Añadir pruebas de autorización por recurso y mantener los secretos de autenticación en variables del entorno de despliegue.
 
-5. Incorporar pruebas de integración y de carga sobre el módulo de IoT Monitoring and Notifications antes de ampliar el catálogo de dispositivos compatibles, considerando que este bounded context concentra el procesamiento de eventos y alertas en tiempo real.
+4. Alinear el identificador del espacio y los identificadores de los dispositivos entre el Edge e IoT Monitoring. Medir el tiempo entre la lectura y su visualización, y comprobar la recuperación tras una pérdida de conexión con el broker MQTT.
 
-6. Evaluar, en una siguiente iteración, la incorporación de nuevas categorías de dispositivos (por ejemplo, iluminación o sensores de movimiento) siguiendo el mismo enfoque modular validado para los tres núcleos iniciales, de modo que la expansión no afecte las soluciones ya instaladas por los usuarios.
+5. Completar las fuentes de datos de los reportes de instalación y mantenimiento. Validar el historial del hogar con lecturas de la maqueta y probar la generación y descarga en PDF y CSV, incluidos los períodos sin mediciones.
+
+6. Repetir pruebas de usabilidad con ambos segmentos en la versión integrada. Priorizar la guía de primer ingreso, la claridad de las alertas sin depender del color y la comprensión de los estados de solicitudes e instalaciones.
+
+### About the Team
+
+
+SpaceUp desarrolló Sentrya como parte del curso Desarrollo de Soluciones IoT de la Universidad Peruana de Ciencias Aplicadas. Sus seis integrantes trabajaron en la investigación con usuarios, el diseño de la plataforma y la integración de la aplicación web con los microservicios, el Edge y los dispositivos IoT.
+
+| Integrante | Contribución destacada |
+| --- | --- |
+| José Luis Martínez Valdivia | Participó en el diseño de los bounded contexts y coordinó actividades de pruebas, validación de servicios y documentación de los sprints. |
+| Jorge Francisco Taipe Sangama | Trabajó en los diagramas de arquitectura, la landing page y Space Management. En el Sprint 3 lideró el flujo de implementadores y el catálogo de soluciones. |
+| Gerald Patricio Serrano Uchuya | Trabajó en el diseño estratégico con EventStorming y los diagramas de arquitectura. Lideró Identity & Access Management y la documentación de las APIs en el Sprint 2. |
+| Pablo Afranio Martinez Gaona | Desarrolló el capítulo de introducción, lideró Payment Management durante el Sprint 2 y participó en la integración del frontend con las APIs y de los dispositivos con el Edge Service. |
+| Anderson Ricardo Ventosilla Trujillo | Elaboró historias de usuario, Impact Mapping y Product Backlog. Coordinó actividades de integración entre ESP32 y Edge y de validación de punta a punta. |
+| Braulio Rodrigo Torrejon Navarro | Participó en el needfinding y lideró actividades de Report Management, además de la integración del frontend con las APIs y las mejoras de interfaz en el Sprint 3. |
 
 ### Bibliografía
 
@@ -49,23 +73,30 @@
 - Google. (s.f.). *Google Home*. https://home.google.com
 
 ## Anexos
+
 #### Anexo A: Enlaces de Repositorios
 
-A continuación se listan los enlaces a  los repositorios de código fuente utilizados en el proyecto.
+| Componente | Repositorio |
+| --- | --- |
+| Informe del proyecto | [Proyect-Report](https://github.com/SpaceUp-UPC/Proyect-Report) |
+| Frontend web | [Setrya-Frontend](https://github.com/SpaceUp-UPC/Setrya-Frontend) |
+| Identity & Access Management (IAM) | [sentrya-iam-microservice](https://github.com/SpaceUp-UPC/sentrya-iam-microservice) |
+| Space Management | [Setrya-SpaceManagement-Service](https://github.com/SpaceUp-UPC/Setrya-SpaceManagement-Service) |
+| IoT Monitoring & Notifications | [Setrya-IoTMonitoring-Service](https://github.com/SpaceUp-UPC/Setrya-IoTMonitoring-Service) |
+| Payment Management | [sentrya-payment-microservice](https://github.com/SpaceUp-UPC/sentrya-payment-microservice) |
+| Report Management | [Setrya-ReportManagement-Service](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service) |
+| Edge Service | [sentrya-edge-service](https://github.com/SpaceUp-UPC/sentrya-edge-service) |
 
-| Recurso                                         | URL                                                                                                                                      |
-|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| **Repositorio Project Report**                  | [https://github.com/SpaceUp-UPC/Proyect-Report](https://github.com/SpaceUp-UPC/Proyect-Report) |
-| **Repositorio Frontend** | [https://github.com/SpaceUp-UPC/Setrya-Frontend](https://github.com/SpaceUp-UPC/Setrya-Frontend)                                                                         |
-| **Repositorio Backend**                         | [https://github.com/SpaceUp-UPC/Setrya-Backend](https://github.com/SpaceUp-UPC/Setrya-Backend)                                 |
-| **Repositorio Mobile**                          | [https://github.com/SpaceUp-UPC/MultiPlatform-App-Sentrya-Flutter](https://github.com/SpaceUp-UPC/MultiPlatform-App-Sentrya-Flutter)                           |
+#### Anexo B: Videos de Exposiciones y Validación
 
-#### Anexo B: Videos de Exposiciones
-
-Registro histórico de las exposiciones durante el ciclo académico 2026-20.
-
-| Entrega / Hito              | Plataforma       | URL                                                |
-|-----------------------------|------------------|----------------------------------------------------|
-| **Video de Entrevistas** | Microsoft Stream | [Entrevistas Unidas](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202313458_upc_edu_pe/IQCbt_6Mzl12SJq6qsfCFuxqAR2Ywpzb010_STXjIGtgn6c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=c4k3Wn ) |
-| **Video de Exposición AV1** | Microsoft Stream | [Video de Exposicion AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202313458_upc_edu_pe/IQDW-q_HEu45Sp9Wbm3C4Zg7Ac9C_V1c2xJLPtEqpcPUyfQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=ssoFne) |
-
+| Entrega o actividad | Plataforma | Enlace |
+| --- | --- | --- |
+| Entrevistas de investigación | Microsoft Stream | [Entrevistas unidas](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202313458_upc_edu_pe/IQCbt_6Mzl12SJq6qsfCFuxqAR2Ywpzb010_STXjIGtgn6c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=c4k3Wn) |
+| Exposición AV1 | Microsoft Stream | [Video de exposición AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202313458_upc_edu_pe/IQDW-q_HEu45Sp9Wbm3C4Zg7Ac9C_V1c2xJLPtEqpcPUyfQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=ssoFne) |
+| About the Product | Microsoft Stream | [Video de presentación del producto](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202120011_upc_edu_pe/IQC2HEQ3Pe8KRLCtx8AteTXJAew-r6x1NuZq14Dzs4VSYCw?e=37X5Hz&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Validación del propietario 1 | Microsoft Stream | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202213989_upc_edu_pe/IQAnUyiE6TK7T4HglAQUO7qFAVzlHIgP6ADeAmVtOZWywdY?e=xohTYY) |
+| Validación del propietario 2 | Microsoft Stream | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202122876_upc_edu_pe/IQAv9vpNFDFaSakLrkf88be_Aam_Eg0vgnp1sIzNjQcrozI?e=27YTRH) |
+| Validación del propietario 3 | YouTube | [Ver entrevista](https://www.youtube.com/watch?v=y2wQrEJUM-8) |
+| Validación del implementador 1 | Microsoft Stream | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202313458_upc_edu_pe/IQDgZ9aweA6mSqXu-QNOT0o8AWunsHs_v2GjyCQ7paqwx4c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bfIH0X) |
+| Validación del implementador 2 | YouTube | [Ver entrevista](https://youtu.be/Jx0B4ccVva0) |
+| Validación del implementador 3 | Microsoft Stream | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202313458_upc_edu_pe/IQASW5-_eWoBS6TbQAVz5LNyAfKkSWtH5ZyIJaA6WEPdyVI?e=HQhJLz) |
