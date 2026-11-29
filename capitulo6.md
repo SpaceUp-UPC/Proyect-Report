@@ -1272,6 +1272,62 @@ Las pruebas del Sprint 3 verificaron tanto las nuevas historias de usuario como 
 | TC28 | US24 | Activación manual del humidificador desde la aplicación Web y envío de orden hacia el Edge. | El API Gateway enruta la petición, se publica el comando en `sentrya/{spaceId}/humidifier/commands` y la interfaz confirma la ejecución. | Aprobado |
 | TC29 | US14 / AT10 | Solicitud y descarga de reporte `HOME_HISTORY` en formato PDF y CSV con `DATA_PROVIDER=http`. | *Report Management* consulta las mediciones reales almacenadas en *IoT Monitoring* y genera el archivo descargable. | Aprobado |
 
+<br>
+**TC22 — US04 / US05**
+<br>
+<img src="capitulo6/TC22.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+<br>
+**TC23 — US08 / US09**
+<br>
+<img src="capitulo6/TC23.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+<br>
+**TC24 — US13**
+<br>
+<img src="capitulo6/TC24.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+<br>
+*TC25 — US16 / US17**
+<br>
+<img src="capitulo6/TC25.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+<br>
+**TC26 — US18 / US19**
+<br>
+<img src="capitulo6/TC26.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+<br>
+**TC27 — US23**
+<br>
+<img src="capitulo6/TC27.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+<br>
+**TC28 — US24**
+<br>
+<img src="capitulo6/TC28.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
+<br>
+**TC29 — US14 / AT10**
+<br>
+<img src="capitulo6/TC29.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<br>
+
+
 #### 6.2.3.6. Execution Evidence for Sprint Review
 
 Durante la revisión del Sprint 3 se demostró el funcionamiento integrado de Sentrya en entorno desplegado, verificando el flujo completo entre capas:
