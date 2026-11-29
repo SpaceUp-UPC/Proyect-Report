@@ -1373,17 +1373,12 @@ Con la incorporación del API Gateway y la integración completa entre servicios
 <img src="capitulo6/PAYMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
-<br>
-<img src="capitulo6/MONITORING.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
-<br>
 
 <br>
 <img src="capitulo6/SPACEMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
-<br>
-<img src="capitulo6/REPORTMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
-<br>
+
 
 
 
@@ -1414,25 +1409,24 @@ Al cierre del Sprint 3, todos los componentes de software de Sentrya quedaron de
 <img src="capitulo6/PAYMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
-<br>
-<img src="capitulo6/MONITORING.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
-<br>
 
 <br>
 <img src="capitulo6/SPACEMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
-<br>
-<img src="capitulo6/REPORTMANAGEMENT.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
-<br>
 
 
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
-Durante el Sprint 3 se mantuvo la colaboración distribuida entre los seis integrantes del equipo SpaceUp en los repositorios de frontend, API Gateway, microservicios y Edge IoT, reflejando el cierre de las tareas de integración, pruebas end-to-end y correcciones de usabilidad.
+Durante el Sprint 3 se mantuvo la colaboración distribuida entre los seis integrantes del equipo SpaceUp en los repositorios de frontend, microservicios y Edge IoT, reflejando el cierre de las tareas de integración, pruebas end-to-end y correcciones de usabilidad.
 
-*(Nota: Incorporar aquí las capturas de GitHub Insights correspondientes al periodo del Sprint 3 en los repositorios `Setrya-Frontend`, `sentrya-apigateway`, `sentrya-edge-service` y microservicios backend).*
+<img src="capitulo6/Insights-FrontEnd.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 
+
+
+<img src="capitulo6/Insights-Report.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+
+<br>
 
 
 
