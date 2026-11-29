@@ -1196,7 +1196,7 @@ A continuacion se presenta un desglose de las contribuciones y commits hechos po
 
 <br>
 
-<img src="capitulo6/Insights-Report.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/Insight-Report.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 
 <br>
 
@@ -1434,7 +1434,7 @@ Durante el Sprint 3 se mantuvo la colaboración distribuida entre los seis integ
 
 
 
-<img src="capitulo6/Insights-Report.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/Insight-Report.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 
 <br>
 
