@@ -270,7 +270,9 @@ En el repositorio **Setrya-ReportManagement-Service** se trabajó con las ramas 
 | [#10](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/10) | `feature/jwt-auth` | `develop` | Autenticación con el JWT emitido por IAM. |
 | [#12](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/12) | `feature/requester-id-string` | `develop` | El solicitante se guarda como texto, porque IAM emite el correo del usuario en el token. |
 | [#14](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/14) | `feature/iot-error-handling` | `develop` | Registro de fallos de IoT Monitoring, tiempo de espera configurable y respuesta 502. |
-| [#11](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/11), [#13](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/13) y [#15](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/15) | `develop` | `main` | Versiones desplegadas en Render. |
+| [#16](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/16) | `feature/relax-space-id` | `develop` | El identificador del espacio se acepta como texto, porque IoT Monitoring usa ids como `1` y no UUID. |
+| [#18](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/18) | `docs/update-readme` | `develop` | README actualizado con el despliegue en producción y la integración con IoT Monitoring. |
+| [#11](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/11), [#13](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/13), [#15](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/15), [#17](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/17) y [#19](https://github.com/SpaceUp-UPC/Setrya-ReportManagement-Service/pull/19) | `develop` | `main` | Versiones desplegadas en Render. |
 
 ```text
 main
@@ -571,7 +573,7 @@ Documentación interactiva: https://setrya-reportmanagement-service.onrender.com
 - Render suspende el servicio tras 15 minutos sin tráfico HTTP; la primera petición posterior tarda cerca de un minuto en responder.
 - El sistema de archivos del plan gratuito es efímero: los archivos PDF y CSV generados se pierden cuando el servicio se reinicia o se vuelve a desplegar. Los registros de los reportes permanecen en la base de datos, y el archivo puede regenerarse con `POST /api/v1/reports/{id}/generate`.
 
-**Estado de la integración con IoT Monitoring:** el servicio implementa la lectura de mediciones reales desde IoT Monitoring (`DATA_PROVIDER=http`), reenviando el token del usuario y devolviendo `502 Bad Gateway` si el servicio de monitoreo no está disponible o rechaza la petición. En el despliegue actual se utiliza `DATA_PROVIDER=mock`, a la espera de que IoT Monitoring tenga configuradas su validación de token y la recepción de lecturas del Edge. Los reportes de instalación y mantenimiento utilizan datos de prueba hasta que Space Management exponga su API.
+**Estado de la integración con IoT Monitoring:** el servicio lee las mediciones reales desde IoT Monitoring (`DATA_PROVIDER=http`), reenviando el token del usuario, y devuelve `502 Bad Gateway` si el servicio de monitoreo no está disponible o rechaza la petición. El despliegue actual utiliza `DATA_PROVIDER=http`: se generó un reporte `HOME_HISTORY` en PDF para el espacio `1` con las temperaturas recibidas desde el Edge. La humedad aparece vacía en el reporte mientras el Edge no envíe lecturas de humedad. Como IoT Monitoring identifica los espacios con textos como `1` y no con UUID, el identificador `spaceId` se acepta como texto de hasta 64 caracteres. Los reportes de instalación y mantenimiento utilizan datos de prueba hasta que Space Management exponga su API.
 
 
 ## 6.2. Landing Page, Services & Applications Implementation
@@ -937,7 +939,7 @@ ok  internal/interfaces/rest
 
 **Report Management:**
 
-Las pruebas del microservicio se ejecutan con Vitest e incluyen 87 pruebas unitarias y 32 pruebas end-to-end contra una base de datos PostgreSQL de pruebas.
+Las pruebas del microservicio se ejecutan con Vitest e incluyen 98 pruebas unitarias y 35 pruebas end-to-end contra una base de datos PostgreSQL de pruebas.
 
 | Test ID | Funcionalidad | Escenario de prueba | Resultado esperado |
 |---|---|---|---|
@@ -950,6 +952,7 @@ Las pruebas del microservicio se ejecutan con Vitest e incluyen 87 pruebas unita
 | TC19 | Autenticación | Llamar a un endpoint protegido sin token. | El servicio responde 401. |
 | TC20 | Autenticación | Llamar con un token firmado por IAM cuyo `sub` es un correo. | El servicio crea el reporte y guarda el correo como solicitante (201). |
 | TC21 | Integración | Generar un reporte `HOME_HISTORY` cuando IoT Monitoring rechaza la petición o no responde. | El servicio responde 502 y el reporte queda en estado `FAILED`. |
+| TC30 | Solicitud de reportes | Crear un reporte con un `spaceId` que no es UUID, como `1`, y generar su archivo. | El servicio crea el reporte (201) y lo genera en estado `READY`. |
 <br>
 
 **Ejecución de las pruebas unitarias de Report Management (`npm run test`):**
@@ -1035,6 +1038,7 @@ Esta ejecución se realizó con un token firmado por el equipo con el formato de
 3. Generación del archivo (`POST /api/v1/reports/{id}/generate`, estado `READY`).
 4. Reporte en formato PDF descargado.
 5. Reporte en formato CSV abierto en Excel.
+6. Reporte `HOME_HISTORY` en PDF con datos reales de IoT Monitoring.
 
 <img src="capitulo6/RM-401.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 
@@ -1053,6 +1057,12 @@ Esta ejecución se realizó con un token firmado por el equipo con el formato de
 <br>
 
 <img src="capitulo6/RM-CSV.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+
+<br>
+
+6. Reporte `HOME_HISTORY` en PDF con las temperaturas reales recibidas desde IoT Monitoring (`DATA_PROVIDER=http`).
+
+<img src="capitulo6/RM-PDF-Real.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 
 <br>
 
