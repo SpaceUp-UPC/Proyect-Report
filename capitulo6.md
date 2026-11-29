@@ -1275,56 +1275,56 @@ Las pruebas del Sprint 3 verificaron tanto las nuevas historias de usuario como 
 <br>
 **TC22 — US04 / US05**
 <br>
-<img src="capitulo6/TC22.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC22.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
 **TC23 — US08 / US09**
 <br>
-<img src="capitulo6/TC23.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC23.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
 **TC24 — US13**
 <br>
-<img src="capitulo6/TC24.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC24.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
 *TC25 — US16 / US17**
 <br>
-<img src="capitulo6/TC25.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC25.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
 **TC26 — US18 / US19**
 <br>
-<img src="capitulo6/TC26.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC26.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
 **TC27 — US23**
 <br>
-<img src="capitulo6/TC27.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC27.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
 **TC28 — US24**
 <br>
-<img src="capitulo6/TC28.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC28.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
 <br>
 **TC29 — US14 / AT10**
 <br>
-<img src="capitulo6/TC29.png" style="max-width:700px; max-height:800px; width:auto; height:auto;">
+<img src="capitulo6/TC29.jpg" style="max-width:700px; max-height:800px; width:auto; height:auto;">
 <br>
 
 
